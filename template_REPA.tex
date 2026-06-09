@@ -1,0 +1,188 @@
+\documentclass[10pt,twocolumn,twoside]{article}
+
+% =====================================================================
+% 1. PREÂMBULO E CORES
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm, top=2.5cm, bottom=2.5cm, headheight=15pt, footskip=30pt]{geometry} 
+\usepackage{setspace}
+\setstretch{1.15} 
+
+% Ativação da fonte Verdana 
+\usepackage{fontspec}
+\setmainfont{VERDANA.TTF}[
+    BoldFont = VERDANAB.TTF,
+    ItalicFont = VERDANAI.TTF,
+    BoldItalicFont = VERDANAZ.TTF
+]
+
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{booktabs, tabularx, graphicx}
+\usepackage{xcolor, tcolorbox}
+\usepackage{ccicons} 
+\usepackage{academicons}
+
+% Pacote para links
+\usepackage[hidelinks]{hyperref}
+
+% Paleta de cores oficial da REPA
+\definecolor{repablue}{RGB}{0, 32, 96}     
+\definecolor{repabg}{RGB}{222, 234, 246}   
+\definecolor{orcidgreen}{RGB}{166, 206, 57}
+\definecolor{ccgray}{RGB}{160, 160, 160}
+
+% Configuração dos Títulos das Seções
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\fontsize{11}{13}\bfseries\color{repablue}\MakeUppercase}{\thesection}{1em}{} 
+\titleformat{\subsection}{\normalfont\fontsize{11}{13}\bfseries\color{repablue}}{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}{\normalfont\fontsize{11}{13}\bfseries\color{repablue}}{\thesubsubsection}{1em}{} 
+
+\addto\captionsbrazil{\renewcommand{\refname}{\textcolor{repablue}{REFERÊNCIAS}}}
+
+% =====================================================================
+% CONFIGURAÇÃO DE CABEÇALHOS E RODAPÉS
+% =====================================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} 
+
+\renewcommand{\headrule}{{\color{repablue}\hrule width\headwidth height 1pt}}
+\renewcommand{\footrule}{{\color{repablue}\hrule width\headwidth height 1pt}}
+
+% Páginas Pares (Esquerda)
+\fancyhead[LE]{\small\textcolor{repablue}{[Título Curto do Artigo para Cabeçalho...]}}
+\fancyfoot[LE]{\small\textcolor{repablue}{\thepage}}
+\fancyfoot[RE]{\includegraphics[height=18pt]{logo_cc.png}\hspace{1.5cm}} 
+
+% Páginas Ímpares (Direita)
+\fancyhead[RO]{\small\textcolor{repablue}{Revista de Engenharia e Pesquisa Aplicada, v. XX, n. X, 202X.}}
+\fancyfoot[LO]{\small\textcolor{repablue}{\thepage}}
+\fancyfoot[RO]{\small\textcolor{repablue}{DOI: 10.xxxx/[Insira-o-DOI-aqui]}}
+
+% --- ESTILO DA PRIMEIRA PÁGINA (Limpa) ---
+\fancypagestyle{primeirapagina}{
+  \fancyhf{} 
+  \renewcommand{\headrule}{} 
+  \renewcommand{\footrule}{} 
+}
+
+% =====================================================================
+% INÍCIO DO DOCUMENTO
+% =====================================================================
+\begin{document}
+
+\thispagestyle{primeirapagina}
+
+% =====================================================================
+% 2. CABEÇALHO, AUTORES E RESUMO (PÁGINA 1)
+% =====================================================================
+\twocolumn[{
+  \raggedright
+    \vspace*{-0.6cm} 
+    {\color{repablue}\hrule height 0.6pt} 
+    \vspace{0.35cm} 
+    
+    {\fontsize{16}{17.5}\selectfont\bfseries\textcolor{repablue}{[TÍTULO DO ARTIGO EM PORTUGUÊS]} \par} 
+    \vspace{0.45cm} 
+    
+    {\fontsize{11}{13}\selectfont\itshape\textcolor{repablue}{[Title of the Article in English]} \par} 
+    \vspace{0.9cm} 
+    
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+      {\fontsize{10}{12}\selectfont\bfseries [Nome do Autor 1]$^1$} & 
+      {\fontsize{10}{12}\selectfont\bfseries [Nome do Autor 2]$^2$} &
+      {\fontsize{10}{12}\selectfont\bfseries [Nome do Autor 3]$^3$} \\[-0.05cm] 
+      \href{https://orcid.org/0000-0000-0000-0000}{{\textcolor{orcidgreen}{\aiOrcid}\hspace{-2pt} \fontsize{8}{10}\selectfont\textcolor{teal}{orcid.org/0000-0000-0000-0000}}} & 
+      \href{https://orcid.org/0000-0000-0000-0000}{{\textcolor{orcidgreen}{\aiOrcid}\hspace{-2pt} \fontsize{8}{10}\selectfont\textcolor{teal}{orcid.org/0000-0000-0000-0000}}} &
+      \href{https://orcid.org/0000-0000-0000-0000}{{\textcolor{orcidgreen}{\aiOrcid}\hspace{-2pt} \fontsize{8}{10}\selectfont\textcolor{teal}{orcid.org/0000-0000-0000-0000}}}
+    \end{tabularx}
+  \vspace{0.9cm} 
+
+  % BLOCO INFERIOR COM TRUQUE PARA PASSAR DA MARGEM DIREITA
+  \noindent
+  \makebox[\textwidth][l]{%
+    \begin{minipage}[t][17cm][t]{0.32\textwidth} 
+      \raggedright 
+      \fontsize{7.5}{9.5}\selectfont 
+      \vspace{0.35cm} 
+      
+      \noindent $^1$[Departamento e Instituição de Vínculo do Autor 1, Cidade, País]. \\
+      \noindent $^2$[Departamento e Instituição de Vínculo do Autor 2, Cidade, País]. \\
+      \noindent $^3$[Departamento e Instituição de Vínculo do Autor 3, Cidade, País]. \\[0.2cm]
+      E-mail: [autor.principal@email.com] \\[0.4cm]
+      
+      \noindent \textcolor{repablue}{Artigo recebido em: [DD/MM/AAAA]} \\
+      \textcolor{repablue}{Artigo aceito em: [DD/MM/AAAA]} \\[0.4cm]
+      
+      \noindent \textbf{\textcolor{repablue}{DOI: 10.xxxx/[Insira-o-DOI-aqui]}} \\[0.4cm]
+      
+      \noindent \textcolor{repablue}{Esta obra apresenta Licença Creative Commons Atribuição-Não Comercial 4.0 Internacional.} \\[0.4cm]
+      
+      \noindent \textcolor{repablue}{Como citar este artigo pela NBR 6023/2018: SOBRENOME, A. B. et al. [Título do Artigo]. Revista de Engenharia e Pesquisa Aplicada, Recife, v. XX, n. X, 202X. DOI: 10.xxxx/[Insira-o-DOI-aqui].} 
+    \end{minipage}%
+    \hspace{0.2cm}%
+    \textcolor{repablue}{\vrule width 2.5pt} % Linha Azul Vertical
+    \hspace{0.2cm}%
+    \begin{minipage}[t][17cm][t]{0.68\textwidth} 
+      \vspace{0pt} 
+      \begin{tcolorbox}[colback=repabg, colframe=repabg, arc=0pt, outer arc=0pt, left=2.5mm, right=2.5mm, top=3.5mm, bottom=2.5mm, height=17cm]
+        
+        \fontsize{9}{11}\selectfont
+        \textcolor{repablue}{\textbf{RESUMO}} \\[0.2cm]
+        [Insira o texto do resumo em português aqui. Deve ter no máximo 300 palavras. Evite citações bibliográficas e uso de fórmulas complexas. O texto deve ser escrito em parágrafo único, justificado, apresentando de forma clara e objetiva o problema, os métodos utilizados, os resultados e a conclusão.] \\[0.3cm]
+        \textcolor{repablue}{\textbf{PALAVRAS-CHAVE:}} [Palavra 1]; [Palavra 2]; [Palavra 3] (Máximo 6). \\[0.6cm]
+
+        \textcolor{repablue}{\textbf{ABSTRACT}} \\[0.2cm]
+        \textit{[Insert the abstract text in English here. It must be at most 300 words long and follow the same structure as the Portuguese abstract. The abstract should present the problem, the methods used, the results and the conclusions, in a brief and clear way. Do not use footnotes or abbreviations.]} \\[0.3cm]
+        \textcolor{repablue}{\textbf{KEY-WORDS:}} \textit{[Keyword 1]; [Keyword 2]; [Keyword 3] (Maximum 6).}
+        
+      \end{tcolorbox}
+    \end{minipage}%
+  }%
+  
+  % ESPAÇAMENTO E LOGO NO CANTO ESQUERDO
+  \par\vspace{0.6cm} 
+  \noindent\includegraphics[width=6.6cm]{logo_repa.png} 
+}]
+
+% Comando que garante que a seção de introdução só comece na página 2
+\clearpage
+
+% =====================================================================
+% 3. CORPO DO ARTIGO
+% =====================================================================
+
+\section{INTRODUÇÃO}
+
+[Insira o texto da introdução aqui. Contextualize o tema, apresente o problema de pesquisa, a justificativa da relevância do trabalho e finalize detalhando os objetivos gerais e específicos do estudo.]
+
+\section{METODOLOGIA}
+
+[Insira o texto da metodologia aqui. Descreva os materiais utilizados, os métodos empregados, as etapas da pesquisa e os parâmetros adotados para o desenvolvimento do estudo.]
+
+\section{ANÁLISE E DISCUSSÃO DOS RESULTADOS}
+
+[Insira o texto com a análise dos resultados aqui. Apresente os dados obtidos de forma clara, faça comparações com a literatura existente e utilize tabelas, quadros ou gráficos para ilustrar as descobertas.]
+
+\section{CONCLUSÕES E TRABALHOS FUTUROS}
+
+[Insira o texto das conclusões aqui. Retome os objetivos propostos na introdução e confirme se foram alcançados. Destaque as principais contribuições do seu trabalho e sugira extensões para pesquisas futuras.]
+
+% =====================================================================
+% REFERÊNCIAS BIBLIOGRÁFICAS
+% =====================================================================
+\begin{thebibliography}{9}
+
+\bibitem{referencia1}
+[SOBRENOME], [Iniciais]. \textbf{[Título do Livro]}. [Edição]. [Cidade]: [Editora], [Ano].
+
+\bibitem{referencia2}
+[SOBRENOME2], [Iniciais2] et al. [Título do artigo]. \textbf{[Nome da Revista/Periódico]}, [Cidade], v. [X], n. [X], p. [XX-XX], [Ano].
+
+\bibitem{referencia3}
+[SOBRENOME3], [Iniciais3] et al. [Título do trabalho publicado]. In: \textbf{[Nome da Conferência/Congresso]}, [Edição da Conferência]., [Ano], [Cidade de realização]. Anais [...]. [Cidade de publicação]: [Editora/Instituição], [Ano].
+
+\end{thebibliography}
+
+\end{document}
